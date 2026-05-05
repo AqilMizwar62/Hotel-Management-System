@@ -1,10 +1,11 @@
+require('dotenv').config();
 const mysql = require('mysql2');
 
 const db = mysql.createConnection({
-    host: 'localhost',     // ✅ your MySQL host
-    user: 'root',         // ✅ your MySQL username
-    password: 'admin123',    // ✅ your MySQL password (empty if none)
-    database: 'sapp'     // ✅ your database name
+    host: process.env.DB_HOST || 'localhost',
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+    database: process.env.DB_NAME || 'sapp'
 });
 
 db.connect(err => {
