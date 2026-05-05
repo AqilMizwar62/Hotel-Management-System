@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const path = require('path');
 const bcrypt = require('bcrypt');
@@ -40,7 +41,7 @@ app.use(express.json());
 app.use(express.static('public'));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use(session({
-    secret: 'your-secret-key', // Change this to a strong secret!
+    secret: process.env.SESSION_SECRET || 'default-secret-key-change-this',
     resave: false,
     saveUninitialized: false,
     cookie: { maxAge: 24 * 60 * 60 * 1000 } // 1 day
@@ -125,13 +126,13 @@ app.post('/request-password-reset', async (req, res) => {
       let transporter = nodemailer.createTransport({
         service: 'gmail',
         auth: {
-          user: 'aqilmizwar42@gmail.com', // your Gmail
-          pass: 'sdlp lwlq gzlt qmmc'     // your App Password
+          user: process.env.EMAIL_USER,
+          pass: process.env.EMAIL_PASSWORD
         }
       });
 
       await transporter.sendMail({
-        from: '"Ayah Wan Hotel" <aqilmizwar42@gmail.com>',
+        from: `"Ayah Wan Hotel" <${process.env.EMAIL_USER}>`,
         to: email,
         subject: 'Password Reset Code',
         text: `Your password reset code is: ${code}`,
@@ -170,13 +171,13 @@ app.post('/send-verification-code', async (req, res) => {
         // Use your SMTP config
         service: 'gmail',
         auth: {
-            user: 'aqilmizwar42@gmail.com',
-            pass: 'sdlp lwlq gzlt qmmc'
+            user: process.env.EMAIL_USER,
+            pass: process.env.EMAIL_PASSWORD
         }
     });
 
     await transporter.sendMail({
-        from: '"Ayah Wan Hotel" <your_email@gmail.com>',
+        from: `"Ayah Wan Hotel" <${process.env.EMAIL_USER}>`,
         to: email,
         subject: 'Your Verification Code',
         text: `Your verification code is: ${code}`
@@ -333,13 +334,13 @@ app.post('/api/mark-paid', (req, res) => {
       let transporter = nodemailer.createTransport({
         service: 'gmail',
         auth: {
-          user: 'aqilmizwar42@gmail.com', // your Gmail
-          pass: 'sdlp lwlq gzlt qmmc'     // your App Password
+          user: process.env.EMAIL_USER,
+          pass: process.env.EMAIL_PASSWORD
         }
       });
 
       const mailOptions = {
-        from: '"Ayah Wan Hotel" <aqilmizwar42@gmail.com>',
+        from: `"Ayah Wan Hotel" <${process.env.EMAIL_USER}>`,
         to: booking.email,
         subject: 'Your Booking is Approved & Receipt',
         html: `
@@ -385,13 +386,13 @@ app.post('/api/mark-rejected', (req, res) => {
       let transporter = nodemailer.createTransport({
         service: 'gmail',
         auth: {
-          user: 'aqilmizwar42@gmail.com', // your Gmail
-          pass: 'sdlp lwlq gzlt qmmc'     // your App Password
+          user: process.env.EMAIL_USER,
+          pass: process.env.EMAIL_PASSWORD
         }
       });
 
       const mailOptions = {
-        from: '"Ayah Wan Hotel" <aqilmizwar42@gmail.com>',
+        from: `"Ayah Wan Hotel" <${process.env.EMAIL_USER}>`,
         to: booking.email,
         subject: 'Payment Rejected',
         html: `
